@@ -61,7 +61,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 const pricing={
   "Sitio web":{"Básico":500,"Profesional":1200,"Premium":2500},
   "Catálogo digital":{"Básico":300,"Profesional":700,"Premium":1500},
-  "Publicidad digital":{"Básico":150,"Profesional":350,"Premium":700}
+  "Publicidad digital":{"Profesional":350,"Premium":700}
 };
 const serviceSelect=document.getElementById('quote-service');
 const budgetInput=document.getElementById('quote-budget');
@@ -70,8 +70,8 @@ function getPlan(){
   const service=serviceSelect.value, budget=Number(budgetInput.value);
   if(!service||!budgetInput.value||budget<400){planText.textContent='Selecciona un servicio y escribe un presupuesto de al menos $400 MXN para conocer el plan recomendado.';return '';}
   const tiers=pricing[service];
-  let plan='Básico';
-  if(budget>=tiers['Profesional']) plan='Profesional';
+  let plan=tiers['Básico'] ? 'Básico' : 'Profesional';
+  if(tiers['Profesional'] && budget>=tiers['Profesional']) plan='Profesional';
   if(budget>=tiers['Premium']) plan='Premium';
   planText.textContent='Por tu presupuesto, el plan recomendado es: '+plan+'.';
   return plan;
