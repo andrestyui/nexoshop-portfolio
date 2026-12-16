@@ -49,11 +49,6 @@ section{padding:105px 0}.sectionhead{max-width:660px;margin-bottom:42px}.section
 <option value="Catálogo digital">Catálogo digital</option>
 <option value="Publicidad digital">Publicidad digital</option>
 </select>
-<label for="quote-level">Tipo de proyecto</label>
-<select id="quote-level" name="nivel" required disabled>
-<option value="">Primero selecciona un servicio</option>
-</select>
-<div id="quote-price" class="quote-hint" aria-live="polite">Elige un servicio y un tipo de proyecto para ver el precio mínimo.</div>
 <label for="quote-budget">¿Cuál es tu presupuesto? (MXN)</label>
 <input id="quote-budget" name="presupuesto" type="number" min="400" step="50" placeholder="Ej. 1,000" inputmode="numeric" required>
 <p class="quote-hint">Presupuesto mínimo: $400 MXN. La cantidad que escribas se incluirá automáticamente en tu mensaje de WhatsApp.</p>
@@ -62,44 +57,19 @@ section{padding:105px 0}.sectionhead{max-width:660px;margin-bottom:42px}.section
 </main><footer><div class="wrap foot"><span class="logo"><img class="brandmark" src="nexoshop-logo.jpg" alt="Logotipo NexoShop"><span class="brandword">NEXO<span>SHOP</span><small>CREATIVE STUDIO</small></span></span><span>© <span id="year"></span> NexoShop · Proyectos de demostración.</span></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-const pricing={
-  "Sitio web":{"Básico":500,"Profesional":1200,"Premium":2500},
-  "Catálogo digital":{"Básico":300,"Profesional":700,"Premium":1500},
-  "Publicidad digital":{"Básico":150,"Profesional":350,"Premium":700}
-};
 const serviceSelect=document.getElementById('quote-service');
-const levelSelect=document.getElementById('quote-level');
-const priceText=document.getElementById('quote-price');
-function updatePrice(){
-  const service=serviceSelect.value,level=levelSelect.value;
-  if(service&&level){priceText.textContent='Precio mínimo desde $'+pricing[service][level].toLocaleString('es-MX')+' MXN. El precio final depende del alcance.';}
-  else{priceText.textContent='Elige un servicio y un tipo de proyecto para ver el precio mínimo.';}
-}
-serviceSelect.addEventListener('change',()=>{
-  const service=serviceSelect.value;
-  levelSelect.innerHTML='';
-  const first=document.createElement('option');
-  first.value='';
-  first.textContent=service?'Selecciona el tipo de proyecto':'Primero selecciona un servicio';
-  levelSelect.appendChild(first);
-  levelSelect.disabled=!service;
-  if(service){Object.keys(pricing[service]).forEach(level=>{const option=document.createElement('option');option.value=level;option.textContent=level;levelSelect.appendChild(option);});}
-  updatePrice();
-});
-levelSelect.addEventListener('change',updatePrice);
+const budgetInput=document.getElementById('quote-budget');
 document.getElementById('quote-form').addEventListener('submit',function(e){
   e.preventDefault();
   const name=document.getElementById('quote-name').value.trim();
   const service=serviceSelect.value;
-  const level=levelSelect.value;
-  const budgetInput=document.getElementById('quote-budget');
   const budget=Number(budgetInput.value);
-  if(!name||!service||!level||!budgetInput.value||budget<400){
+  if(!name||!service||!budgetInput.value||budget<400){
     if(budgetInput.value&&budget<400){budgetInput.setCustomValidity('El presupuesto mínimo es de $400 MXN.');budgetInput.reportValidity();}
     return;
   }
   budgetInput.setCustomValidity('');
-  const message='Hola NexoShop, mi nombre es: '+name+' y quiero este servicio: '+service+' ('+level+'). Mi presupuesto es de: 
+  const message='Hola NexoShop, mi nombre es: '+name+' y quiero este servicio: '+service+'. Mi presupuesto es de: $'+budget.toLocaleString('es-MX')+' MXN.';
   window.open('https://wa.me/524494524550?text='+encodeURIComponent(message),'_blank','noopener');
 });
 const filters=document.querySelectorAll('.filter'),cards=document.querySelectorAll('.project');
