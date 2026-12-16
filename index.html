@@ -52,13 +52,32 @@ section{padding:105px 0}.sectionhead{max-width:660px;margin-bottom:42px}.section
 <label for="quote-budget">¿Cuál es tu presupuesto? (MXN)</label>
 <input id="quote-budget" name="presupuesto" type="number" min="400" step="50" placeholder="Ej. 1,000" inputmode="numeric" required>
 <p class="quote-hint">Presupuesto mínimo: $400 MXN. La cantidad que escribas se incluirá automáticamente en tu mensaje de WhatsApp.</p>
+<div id="quote-plan" class="quote-hint" aria-live="polite">Selecciona un servicio y escribe tu presupuesto para conocer el plan recomendado.</div>
 <button class="btn primary" type="submit">Enviar por WhatsApp ↗</button>
 </form></div></section>
 </main><footer><div class="wrap foot"><span class="logo"><img class="brandmark" src="nexoshop-logo.jpg" alt="Logotipo NexoShop"><span class="brandword">NEXO<span>SHOP</span><small>CREATIVE STUDIO</small></span></span><span>© <span id="year"></span> NexoShop · Proyectos de demostración.</span></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+const pricing={
+  "Sitio web":{"Básico":500,"Profesional":1200,"Premium":2500},
+  "Catálogo digital":{"Básico":300,"Profesional":700,"Premium":1500},
+  "Publicidad digital":{"Básico":150,"Profesional":350,"Premium":700}
+};
 const serviceSelect=document.getElementById('quote-service');
 const budgetInput=document.getElementById('quote-budget');
+const planText=document.getElementById('quote-plan');
+function getPlan(){
+  const service=serviceSelect.value, budget=Number(budgetInput.value);
+  if(!service||!budgetInput.value||budget<400){planText.textContent='Selecciona un servicio y escribe un presupuesto de al menos $400 MXN para conocer el plan recomendado.';return '';}
+  const tiers=pricing[service];
+  let plan='Básico';
+  if(budget>=tiers['Profesional']) plan='Profesional';
+  if(budget>=tiers['Premium']) plan='Premium';
+  planText.textContent='Por tu presupuesto, el plan recomendado es: '+plan+'.';
+  return plan;
+}
+serviceSelect.addEventListener('change',getPlan);
+budgetInput.addEventListener('input',getPlan);
 document.getElementById('quote-form').addEventListener('submit',function(e){
   e.preventDefault();
   const name=document.getElementById('quote-name').value.trim();
@@ -69,19 +88,8 @@ document.getElementById('quote-form').addEventListener('submit',function(e){
     return;
   }
   budgetInput.setCustomValidity('');
-  const message='Hola NexoShop, mi nombre es: '+name+' y quiero este servicio: '+service+'. Mi presupuesto es de: $'+budget.toLocaleString('es-MX')+' MXN.';
-  window.open('https://wa.me/524494524550?text='+encodeURIComponent(message),'_blank','noopener');
-});
-const filters=document.querySelectorAll('.filter'),cards=document.querySelectorAll('.project');
-filters.forEach(btn=>btn.addEventListener('click',()=>{
-  filters.forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  const f=btn.dataset.filter;
-  cards.forEach(card=>card.hidden=f!=='todos'&&card.dataset.type!==f);
-}));
-</script>
-</body></html>
-+budget.toLocaleString('es-MX')+' MXN.';
+  const plan=getPlan();
+  const message='Hola NexoShop, mi nombre es: '+name+' y quiero este servicio: '+service+'. Por mi presupuesto corresponde el plan: '+plan+'. Mi presupuesto es de: $'+budget.toLocaleString('es-MX')+' MXN.';
   window.open('https://wa.me/524494524550?text='+encodeURIComponent(message),'_blank','noopener');
 });
 const filters=document.querySelectorAll('.filter'),cards=document.querySelectorAll('.project');
