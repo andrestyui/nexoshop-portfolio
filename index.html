@@ -18,7 +18,7 @@ section{padding:105px 0}.sectionhead{max-width:660px;margin-bottom:42px}.section
 .process{display:grid;grid-template-columns:.8fr 1.2fr;gap:75px}.steps{border-top:1px solid var(--line)}.step{display:grid;grid-template-columns:58px 1fr;gap:20px;padding:23px 0;border-bottom:1px solid var(--line)}.step strong{font:600 1.2rem Manrope;color:var(--blue)}.step h3{font:600 1.08rem Manrope;margin:0 0 5px}.step p{color:#999da7;font-size:.86rem;margin:0}
 .contact{padding:65px;background:linear-gradient(120deg,#171b25,#101216 65%);border:1px solid #ffffff1c;display:flex;align-items:center;justify-content:space-between;gap:30px;position:relative;overflow:hidden}.contact:after{content:'';position:absolute;width:330px;height:330px;border-radius:50%;right:13%;top:-220px;background:#526bd633;filter:blur(30px)}.contact>div,.contact>a{position:relative;z-index:1}.contact h2{font:600 clamp(2.3rem,4.5vw,4rem)/1.03 Manrope;letter-spacing:-.07em;max-width:640px;margin:14px 0}.contact p{color:#a0a4ae;max-width:520px}.contact .btn{white-space:nowrap}footer{padding:30px 0;color:#7e828c;font-size:.78rem}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 @media(max-width:850px){nav{display:none}.hero{grid-template-columns:1fr;padding:65px 0 50px}.stage{height:420px}.process{grid-template-columns:1fr;gap:30px}.contact{align-items:flex-start;flex-direction:column}}@media(max-width:580px){.nav{height:68px}.navcta{padding:9px 12px}.hero{padding-top:52px}.hero h1{font-size:clamp(3.3rem,15vw,5rem)}.stage{height:310px}.device{width:96%}.floatcard{font-size:.62rem;padding:9px}.floatcard b{font-size:.75rem}.services,.projects{grid-template-columns:1fr}.service{min-height:205px}.service h3{margin-top:30px}section{padding:75px 0}.thumb{height:190px}.contact{padding:32px 24px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-.quote-form{max-width:620px;margin:26px auto 0;padding:30px;background:#111318;border:1px solid #ffffff24;display:grid;gap:12px}.quote-form label{font:600 .88rem Manrope;color:#f4f5f7;margin-top:8px}.quote-form input{width:100%;padding:15px 14px;background:#090a0d;border:1px solid #ffffff35;border-radius:3px;color:#fff;font:inherit;outline:none}.quote-form input:focus{border-color:var(--blue)}.quote-form input::placeholder{color:#777c86}.quote-hint{margin:0;color:#8f949f;font-size:.78rem}.quote-form button{margin-top:12px;cursor:pointer;font:700 .85rem 'DM Sans',sans-serif}@media(max-width:580px){.quote-form{padding:22px}}</style>
+.quote-form{max-width:620px;margin:26px auto 0;padding:30px;background:#111318;border:1px solid #ffffff24;display:grid;gap:12px}.quote-form label{font:600 .88rem Manrope;color:#f4f5f7;margin-top:8px}.quote-form input,.quote-form select{width:100%;padding:15px 14px;background:#090a0d;border:1px solid #ffffff35;border-radius:3px;color:#fff;font:inherit;outline:none}.quote-form input:focus,.quote-form select:focus{border-color:var(--blue)}.quote-form select:disabled{color:#777c86}.quote-hint{margin:4px 0;color:#aeb7d4;font-size:.86rem;min-height:24px}.quote-form button{margin-top:12px;cursor:pointer;font:700 .85rem 'DM Sans',sans-serif}@media(max-width:580px){.quote-form{padding:22px}}</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="#" aria-label="NexoShop, inicio"><img class="brandmark" src="nexoshop-logo.jpg" alt="Logotipo NexoShop"><span class="brandword">NEXO<span>SHOP</span><small>CREATIVE STUDIO</small></span></a><nav><a href="#servicios">Servicios</a><a href="#portafolio">Portafolio</a><a href="#proceso">Proceso</a></nav><a class="navcta" href="#contacto">Hablemos ↗</a></div></header>
@@ -42,16 +42,65 @@ section{padding:105px 0}.sectionhead{max-width:660px;margin-bottom:42px}.section
 <form id="quote-form" class="quote-form">
 <label for="quote-name">Nombre</label>
 <input id="quote-name" name="nombre" type="text" placeholder="Tu nombre" autocomplete="name" required>
-<label for="quote-budget">Presupuesto (MXN)</label>
-<input id="quote-budget" name="presupuesto" type="number" min="400" step="1" placeholder="Ej. 1500" required>
-<p class="quote-hint">El presupuesto mínimo es de $400 MXN.</p>
+<label for="quote-service">¿Qué necesitas?</label>
+<select id="quote-service" name="servicio" required>
+<option value="">Selecciona un servicio</option>
+<option value="Sitio web">Sitio web</option>
+<option value="Catálogo digital">Catálogo digital</option>
+<option value="Publicidad digital">Publicidad digital</option>
+</select>
+<label for="quote-level">Tipo de proyecto</label>
+<select id="quote-level" name="nivel" required disabled>
+<option value="">Primero selecciona un servicio</option>
+</select>
+<div id="quote-price" class="quote-hint" aria-live="polite">Elige un servicio y un tipo de proyecto para ver el precio mínimo.</div>
 <button class="btn primary" type="submit">Enviar por WhatsApp ↗</button>
 </form></div></section>
 </main><footer><div class="wrap foot"><span class="logo"><img class="brandmark" src="nexoshop-logo.jpg" alt="Logotipo NexoShop"><span class="brandword">NEXO<span>SHOP</span><small>CREATIVE STUDIO</small></span></span><span>© <span id="year"></span> NexoShop · Proyectos de demostración.</span></div></footer>
 <script>
-document.getElementById('year').textContent=new Date().getFullYear();\ndocument.getElementById('quote-form').addEventListener('submit',function(e){e.preventDefault();const name=document.getElementById('quote-name').value.trim();const budget=Number(document.getElementById('quote-budget').value);if(!name||!Number.isFinite(budget)||budget<400){document.getElementById('quote-budget').setCustomValidity('Ingresa un presupuesto de al menos $400 MXN.');document.getElementById('quote-budget').reportValidity();return;}document.getElementById('quote-budget').setCustomValidity('');const message='Hola NexoShop, quiero cotizar.\\nNombre: '+name+'\\nPresupuesto: 
+document.getElementById('year').textContent=new Date().getFullYear();
+const pricing={
+  "Sitio web":{"Básico":1500,"Profesional":3500,"Premium":7000},
+  "Catálogo digital":{"Básico":800,"Profesional":2000,"Premium":4000},
+  "Publicidad digital":{"Básico":400,"Profesional":1000,"Premium":2500}
+};
+const serviceSelect=document.getElementById('quote-service');
+const levelSelect=document.getElementById('quote-level');
+const priceText=document.getElementById('quote-price');
+function updatePrice(){
+  const service=serviceSelect.value,level=levelSelect.value;
+  if(service&&level){priceText.textContent='Precio mínimo desde $'+pricing[service][level].toLocaleString('es-MX')+' MXN. El precio final depende del alcance.';}
+  else{priceText.textContent='Elige un servicio y un tipo de proyecto para ver el precio mínimo.';}
+}
+serviceSelect.addEventListener('change',()=>{
+  const service=serviceSelect.value;
+  levelSelect.innerHTML='';
+  const first=document.createElement('option');
+  first.value='';
+  first.textContent=service?'Selecciona el tipo de proyecto':'Primero selecciona un servicio';
+  levelSelect.appendChild(first);
+  levelSelect.disabled=!service;
+  if(service){Object.keys(pricing[service]).forEach(level=>{const option=document.createElement('option');option.value=level;option.textContent=level;levelSelect.appendChild(option);});}
+  updatePrice();
+});
+levelSelect.addEventListener('change',updatePrice);
+document.getElementById('quote-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  const name=document.getElementById('quote-name').value.trim();
+  const service=serviceSelect.value;
+  const level=levelSelect.value;
+  if(!name||!service||!level){return;}
+  const minimum=pricing[service][level];
+  const message='Hola NexoShop, quiero cotizar.\\nNombre: '+name+'\\nServicio: '+service+'\\nTipo: '+level+'\\nPrecio mínimo: $'+minimum.toLocaleString('es-MX')+' MXN';
+  window.open('https://wa.me/524494524550?text='+encodeURIComponent(message),'_blank','noopener');
+});
 const filters=document.querySelectorAll('.filter'),cards=document.querySelectorAll('.project');
-filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;cards.forEach(card=>card.hidden=f!=='todos'&&card.dataset.type!==f)}));
+filters.forEach(btn=>btn.addEventListener('click',()=>{
+  filters.forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const f=btn.dataset.filter;
+  cards.forEach(card=>card.hidden=f!=='todos'&&card.dataset.type!==f);
+}));
 </script>
 </body></html>+budget.toLocaleString('es-MX')+' MXN';window.open('https://wa.me/524494524550?text='+encodeURIComponent(message),'_blank','noopener');});\n
 const filters=document.querySelectorAll('.filter'),cards=document.querySelectorAll('.project');
