@@ -54,6 +54,9 @@ section{padding:105px 0}.sectionhead{max-width:660px;margin-bottom:42px}.section
 <option value="">Primero selecciona un servicio</option>
 </select>
 <div id="quote-price" class="quote-hint" aria-live="polite">Elige un servicio y un tipo de proyecto para ver el precio mínimo.</div>
+<label for="quote-budget">¿Cuál es tu presupuesto? (MXN)</label>
+<input id="quote-budget" name="presupuesto" type="number" min="400" step="50" placeholder="Ej. 1,000" inputmode="numeric" required>
+<p class="quote-hint">Presupuesto mínimo: $400 MXN. La cantidad que escribas se incluirá automáticamente en tu mensaje de WhatsApp.</p>
 <button class="btn primary" type="submit">Enviar por WhatsApp ↗</button>
 </form></div></section>
 </main><footer><div class="wrap foot"><span class="logo"><img class="brandmark" src="nexoshop-logo.jpg" alt="Logotipo NexoShop"><span class="brandword">NEXO<span>SHOP</span><small>CREATIVE STUDIO</small></span></span><span>© <span id="year"></span> NexoShop · Proyectos de demostración.</span></div></footer>
@@ -89,9 +92,26 @@ document.getElementById('quote-form').addEventListener('submit',function(e){
   const name=document.getElementById('quote-name').value.trim();
   const service=serviceSelect.value;
   const level=levelSelect.value;
-  if(!name||!service||!level){return;}
-  const minimum=pricing[service][level];
-  const message='Hola NexoShop, quiero cotizar.\\nNombre: '+name+'\\nServicio: '+service+'\\nTipo: '+level+'\\nPrecio mínimo: $'+minimum.toLocaleString('es-MX')+' MXN';
+  const budgetInput=document.getElementById('quote-budget');
+  const budget=Number(budgetInput.value);
+  if(!name||!service||!level||!budgetInput.value||budget<400){
+    if(budgetInput.value&&budget<400){budgetInput.setCustomValidity('El presupuesto mínimo es de $400 MXN.');budgetInput.reportValidity();}
+    return;
+  }
+  budgetInput.setCustomValidity('');
+  const message='Hola NexoShop, mi nombre es: '+name+' y quiero este servicio: '+service+' ('+level+'). Mi presupuesto es de: 
+  window.open('https://wa.me/524494524550?text='+encodeURIComponent(message),'_blank','noopener');
+});
+const filters=document.querySelectorAll('.filter'),cards=document.querySelectorAll('.project');
+filters.forEach(btn=>btn.addEventListener('click',()=>{
+  filters.forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const f=btn.dataset.filter;
+  cards.forEach(card=>card.hidden=f!=='todos'&&card.dataset.type!==f);
+}));
+</script>
+</body></html>
++budget.toLocaleString('es-MX')+' MXN.';
   window.open('https://wa.me/524494524550?text='+encodeURIComponent(message),'_blank','noopener');
 });
 const filters=document.querySelectorAll('.filter'),cards=document.querySelectorAll('.project');
