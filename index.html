@@ -132,7 +132,6 @@ body{background:radial-gradient(ellipse at 50% 0%,#1b2b43 0%,#080f1d 58%);letter
 #inicio .scene-index{top:30px}
 @media(max-width:760px){#inicio.scene{height:calc(100svh - 68px);min-height:600px}#inicio .scene-copy{padding:35px 22px}#inicio .scene h1{font-size:clamp(3.4rem,15vw,6.2rem)}}
 @media(prefers-reduced-motion:reduce){#inicio .hero-video{display:none}}
-\n
 
 </style>
 </head>
@@ -243,3 +242,18 @@ function recommendation(){const tiers=pricing[service.value],amount=Number(budge
 service.addEventListener('change',recommendation);budget.addEventListener('input',recommendation);
 document.getElementById('quote-form').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('quote-name').value.trim(),s=service.value,amount=Number(budget.value),p=recommendation();if(!name||!s||!p){budget.reportValidity();return}const msg='Hola NexoShop, mi nombre es: '+name+'. Quiero el servicio: '+s+'. Mi presupuesto es de: $'+amount.toLocaleString('es-MX')+' MXN. El plan recomendado es: '+p+'.';window.open('https://wa.me/524494524550?text='+encodeURIComponent(msg),'_blank','noopener')});
 </script></body></html>
+<style>
+/* Refined luxury finish: editorial rhythm, subtle metallic details */
+.scene{background-color:#0b1422}
+.scene-media{transform:scale(1.045);transition:transform 1.8s cubic-bezier(.16,1,.3,1),filter 1.2s ease}
+.scene.is-visible .scene-media{transform:scale(1.015)}
+.scene-copy{position:relative}
+.scene h1,.scene h2{text-wrap:balance}
+.scene-copy p{max-width:370px}
+.scene-index{font-variant-numeric:tabular-nums}
+.scene:not(#inicio){border-top:1px solid #d6b47718}
+.scene:not(#inicio) .scene-copy{padding-top:clamp(45px,7vh,85px)}
+.scene-actions .pill{min-width:156px}
+.footer{background:linear-gradient(180deg,#080f1d,#060b13)}
+@media(max-width:760px){.scene-media{transform:scale(1.01)}.scene.is-visible .scene-media{transform:scale(1)}}
+</style>
