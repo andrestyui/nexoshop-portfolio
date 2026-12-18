@@ -65,6 +65,59 @@
 .chapter a:hover{transform:scale(1.7)}
 @media(prefers-reduced-motion:reduce){.scene-copy>div,.scene-copy>p,.scene h1,.scene h2,.scene .kicker,.scene-rule,.scene-media{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}}
 
+
+/* Premium art direction refinement */
+:root{--night:#080F1D;--marble:#F4F0E8;--ink:#111722;--gold:#D6B477;--inner:clamp(24px,5.2vw,92px)}
+body{background:radial-gradient(ellipse at 50% 0%,#1b2b43 0%,#080f1d 58%);letter-spacing:.005em}
+.frame{border:1px solid #d6b47724;box-shadow:0 28px 100px #02071188}
+.frame:after{content:"";position:absolute;inset:0;z-index:60;pointer-events:none;border:1px solid #ffffff0a;border-radius:inherit}
+.site-header{height:82px;background:#080f1de8;border-bottom:1px solid #d6b47732}
+.logo{font-size:.78rem;letter-spacing:.22em}
+.logo img{width:42px;height:42px}
+.nav{font-size:.72rem;letter-spacing:.045em}
+.nav a:not(.pill){position:relative;padding:8px 0}
+.nav a:not(.pill):after{content:"";position:absolute;left:0;right:100%;bottom:1px;height:1px;background:var(--gold);transition:right .45s var(--ease)}
+.nav a:not(.pill):hover:after{right:0}
+.pill{height:43px;padding:0 23px;background:var(--gold);color:#101722;border:1px solid #f0d9ad88;letter-spacing:.07em;text-transform:uppercase;font-size:.62rem;box-shadow:0 8px 28px #0003}
+.pill:hover{background:#f0d9ad;box-shadow:0 12px 34px #d6b47726}
+.scene{min-height:680px;background:#111c2d}
+.scene-media{filter:saturate(.68) contrast(1.08) brightness(.76);transform:scale(1.035);transition:transform 1.5s var(--ease),filter 1.2s ease}
+.scene.is-visible .scene-media{filter:saturate(.82) contrast(1.06) brightness(.86)}
+.scene:before{background:linear-gradient(0deg,#070d18f5 0%,#070d18b8 23%,#070d1850 54%,#070d1820 100%),linear-gradient(90deg,#070d187a 0%,transparent 78%)}
+.scene-copy{padding-bottom:clamp(54px,9vh,112px);gap:clamp(28px,5vw,84px)}
+.kicker{font-size:.61rem;letter-spacing:.24em;color:#e3c58f}
+.scene h1,.scene h2{font-size:clamp(3.8rem,8.7vw,9rem);line-height:.79;letter-spacing:-.055em;text-shadow:0 5px 35px #0004}
+.scene h1 em,.scene h2 em{color:#ead9bb}
+.scene-copy p{font-size:.88rem;line-height:1.85;color:#f4f0e8d9;max-width:360px;border-left:1px solid #d6b4779c;padding-left:22px}
+.scene-copy p strong{color:#e5c58e}
+.scene-rule{width:96px;background:linear-gradient(90deg,var(--gold),#d6b47700)}
+.scene-index{font-size:.58rem;letter-spacing:.24em;color:#f4f0e8b8}
+.chapter a{background:#f4f0e866}
+.chapter a.active{background:var(--gold);box-shadow:0 0 14px #d6b47766}
+.scene-actions{gap:22px;margin-top:32px}
+.scene-actions .text-link{font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;border-color:#d6b477}
+.scene-contact .scene-copy p{border-left:0;padding-left:0}
+.form-wrap{padding:22px;background:#080f1d9c;border:1px solid #d6b47740;backdrop-filter:blur(14px);box-shadow:0 20px 55px #0003}
+.quote-form{gap:14px}
+.quote-form label{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#e4d5bb}
+.quote-form input,.quote-form select{height:48px;border-radius:2px;background:#f4f0e80b;border:1px solid #f4f0e83a;color:var(--marble);transition:border-color .25s,background .25s}
+.quote-form input:focus,.quote-form select:focus{border-color:var(--gold);background:#f4f0e812}
+.quote-form select option{background:#101a2a;color:#f4f0e8}
+.quote-hint{font-size:.72rem;color:#e6d1a9}
+.footer{padding-top:30px;padding-bottom:30px;border-color:#d6b4772b;letter-spacing:.06em}
+.footer a{transition:color .25s}.footer a:hover{color:var(--gold)}
+@media(max-width:760px){
+ .site-header{height:68px}
+ .scene{height:calc(100svh - 68px);min-height:690px}
+ .scene-copy,.scene-split .scene-copy,.scene-portfolio .scene-copy{padding-bottom:42px;gap:22px}
+ .scene h1,.scene h2{font-size:clamp(3.5rem,15.5vw,6.8rem)}
+ .scene-copy p{font-size:.8rem;padding-left:15px;max-width:100%}
+ .scene-contact .scene-copy p{padding-left:0}
+ .form-wrap{padding:16px}
+ .pill{height:41px;padding:0 18px}
+}
+@media(prefers-reduced-motion:reduce){.scene-media{transform:none!important}}
+
 </style>
 </head>
 <body><div class="frame">
