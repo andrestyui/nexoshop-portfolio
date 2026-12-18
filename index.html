@@ -148,6 +148,32 @@ body{background:radial-gradient(ellipse at 50% 0%,#1b2b43 0%,#080f1d 58%);letter
 .scene-actions .pill{min-width:156px}
 .footer{background:linear-gradient(180deg,#080f1d,#060b13)}
 @media(max-width:760px){.scene-media{transform:scale(1.01)}.scene.is-visible .scene-media{transform:scale(1)}}
+
+/* Signature motion: slow cinematic light, depth and editorial movement */
+.scene{isolation:isolate}
+.scene:not(#inicio) .scene-media{will-change:transform}
+.scene:not(#inicio).is-visible .scene-media{animation:sceneDrift 14s ease-in-out infinite alternate}
+@keyframes sceneDrift{0%{transform:scale(1.015) translate3d(0,0,0)}100%{transform:scale(1.065) translate3d(0,-.7%,0)}}
+#inicio .hero-video{transform:scale(1.035);animation:heroBreath 22s ease-in-out infinite alternate;will-change:transform}
+@keyframes heroBreath{0%{transform:scale(1.035) translate3d(0,0,0)}100%{transform:scale(1.105) translate3d(-.6%,.4%,0)}}
+#inicio .hero-overlay:after{content:"";position:absolute;inset:-30%;pointer-events:none;background:linear-gradient(112deg,transparent 35%,#d6b47712 48%,#ffffff0b 51%,transparent 64%);transform:translateX(-45%) rotate(-8deg);animation:heroLight 13s ease-in-out infinite}
+@keyframes heroLight{0%,22%{transform:translateX(-48%) rotate(-8deg);opacity:0}38%{opacity:1}72%,100%{transform:translateX(48%) rotate(-8deg);opacity:0}}
+#inicio .scene-copy>div{position:relative}
+#inicio .scene-copy>div:before{content:"";position:absolute;width:min(72vw,650px);height:min(55vw,440px);left:50%;top:48%;transform:translate(-50%,-50%);z-index:-1;border-radius:50%;background:radial-gradient(ellipse,#d6b47718 0%,#d6b47708 38%,transparent 70%);filter:blur(12px);animation:haloBreathe 7s ease-in-out infinite alternate}
+@keyframes haloBreathe{from{opacity:.45;scale:.92}to{opacity:1;scale:1.08}}
+#inicio .scene h1{animation:titleFloat 8s ease-in-out 1.2s infinite alternate}
+@keyframes titleFloat{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+.scene:not(#inicio) .scene-copy>div{transition-delay:.12s}
+.scene:not(#inicio) .scene-copy>p{transition-delay:.28s}
+.scene:not(#inicio) .scene-actions{transition:transform .65s var(--ease)}
+.scene:not(#inicio) .scene-actions:hover{transform:translateY(-3px)}
+.chapter a{position:relative}
+.chapter a:after{content:"";position:absolute;inset:-7px;border:1px solid #d6b47700;border-radius:50%;transition:border-color .3s,transform .3s}
+.chapter a.active:after{border-color:#d6b47755;transform:scale(1.15)}
+@media(prefers-reduced-motion:reduce){
+ #inicio .hero-video,.scene:not(#inicio).is-visible .scene-media,#inicio .hero-overlay:after,#inicio .scene-copy>div:before,#inicio .scene h1{animation:none!important;transform:none!important}
+}
+
 </style>
 </head>
 <body><div class="frame">
